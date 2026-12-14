@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { readFileSync } from 'node:fs';
+import { isChatUiToVsCodeMessage } from './chat-ui-vscode.contract';
 
 class ChatUiWebviewProvider implements vscode.WebviewViewProvider {
     public static readonly viewType = 'code-agent-vscode.chatUi';
@@ -16,6 +17,15 @@ class ChatUiWebviewProvider implements vscode.WebviewViewProvider {
             localResourceRoots: [this.mediaRoot],
         };
         webviewView.webview.html = this.getHtml(webviewView.webview);
+
+        const messageSubscription = webviewView.webview.onDidReceiveMessage((message: unknown) => {
+            if (!isChatUiToVsCodeMessage(message)) {
+                return;
+            }
+
+            void vscode.window.showInformationMessage('Button clicked in Angular chat UI');
+        });
+        webviewView.onDidDispose(() => messageSubscription.dispose());
     }
 
     private getHtml(webview: vscode.Webview): string {
