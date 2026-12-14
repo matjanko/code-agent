@@ -6,6 +6,8 @@ This is the README for your extension "code-agent-vscode". After writing up a br
 
 Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
 
+The Code Agent activity bar view embeds the statically built Angular chat UI.
+
 For example if there is an image subfolder under your extension project workspace:
 
 \!\[feature X\]\(images/feature-x.png\)
@@ -15,6 +17,11 @@ For example if there is an image subfolder under your extension project workspac
 ## Requirements
 
 If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+
+## Development
+
+Run the `Run Extension` debug configuration. Its pre-launch task builds the Angular
+chat UI into `media/chat-ui` and starts the extension TypeScript watcher.
 
 ## Extension Settings
 

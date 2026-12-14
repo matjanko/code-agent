@@ -6,11 +6,33 @@
 		{
 			"type": "npm",
 			"script": "watch",
+			"label": "npm: watch",
 			"problemMatcher": "$tsc-watch",
 			"isBackground": true,
 			"presentation": {
 				"reveal": "never"
 			},
+			"group": "build"
+		},
+		{
+			"type": "npm",
+			"script": "build:chat-ui",
+			"label": "npm: build-chat-ui",
+			"problemMatcher": []
+		},
+		{
+			"label": "Build extension and chat-ui",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"Extension and chat-ui build completed"
+			],
+			"dependsOrder": "sequence",
+			"dependsOn": [
+				"npm: build-chat-ui",
+				"npm: watch"
+			],
+			"problemMatcher": [],
 			"group": {
 				"kind": "build",
 				"isDefault": true
